@@ -1,0 +1,27 @@
+services:
+  typing_web:
+    image: caddy:2-alpine
+    volumes:
+      - ./index.html:/srv/index.html:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    restart: unless-stopped
+    networks:
+      - shared_net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=shared_net"
+      - "traefik.http.routers.typing-http.entrypoints=web"
+      - "traefik.http.routers.typing-http.rule=Host(`typing.apetrov.io`)"
+      - "traefik.http.routers.typing-http.middlewares=typing-redirect-https"
+      - "traefik.http.middlewares.typing-redirect-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.typing-redirect-https.redirectscheme.permanent=true"
+      - "traefik.http.routers.typing-https.entrypoints=websecure"
+      - "traefik.http.routers.typing-https.rule=Host(`typing.apetrov.io`)"
+      - "traefik.http.routers.typing-https.tls=true"
+      - "traefik.http.routers.typing-https.tls.certresolver=myresolver"
+      - "traefik.http.routers.typing-https.service=typing-service"
+      - "traefik.http.services.typing-service.loadbalancer.server.port=80"
+
+networks:
+  shared_net:
+    external: true
