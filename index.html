@@ -147,12 +147,19 @@
   }
   .setup-card.shake{animation:shake .35s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-  .stats-toggles{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .stats-toggles{
+    display:flex;gap:7px;flex-wrap:wrap;justify-content:center;
+    margin-top:auto;padding-top:14px;border-top:1px solid var(--border-soft);
+  }
+  .stats .btn,.stats .toggle{padding:6px 11px}
 
-  /* ---------- stats ---------- */
+  /* ---------- stats (vertical, next to the typing panel) ---------- */
+  .main-row{display:flex;gap:16px;align-items:stretch}
+  .main-row #typePanel{flex:1 1 auto}
   .stats{
-    margin-top:16px;background:var(--panel);border:1px solid var(--border);border-radius:16px;
-    padding:14px 18px;display:flex;align-items:center;gap:26px;flex-wrap:wrap;
+    flex:0 0 176px;background:var(--panel);border:1px solid var(--border);border-radius:16px;
+    padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:14px;
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
   }
   .progress-wrap{
     margin-bottom:16px;background:var(--panel);border:1px solid var(--border);
@@ -162,7 +169,7 @@
   .progress-label b{color:var(--text)}
   .progress-track{height:10px;border-radius:999px;background:#0d1526;border:1px solid var(--border-soft);overflow:hidden}
   #progressBar{height:100%;width:0%;background:linear-gradient(90deg,#34d399,#facc15);border-radius:999px;transition:width .15s ease}
-  .stat{text-align:center;min-width:76px}
+  .stat{text-align:center}
   .stat b{display:block;font-size:21px;font-family:ui-monospace,Menlo,monospace}
   .stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted)}
   .stat .good{color:var(--good)} .stat .warn{color:var(--bad)} .stat .acc{color:var(--accent)}
@@ -261,6 +268,9 @@
     body{padding:14px 12px 28px}
     #typeArea{height:280px}
     #sourceInput{height:200px}
+    .main-row{flex-direction:column}
+    .stats{flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center}
+    .stats-toggles{margin-top:0;border-top:none;padding-top:0}
   }
 </style>
 </head>
@@ -292,6 +302,7 @@
       <div class="progress-label"><span>Progress</span><b id="progressText">0 / 0 chars</b></div>
       <div class="progress-track"><div id="progressBar"></div></div>
     </div>
+    <div class="main-row">
     <section class="panel" id="typePanel">
       <div class="type-body">
         <div id="typeArea" tabindex="0" aria-label="Typing area. Click here and type the source text.">
@@ -333,6 +344,7 @@
       </label>
     </div>
   </div>
+    </div><!-- /.main-row -->
 
   <!-- bottom: finger + keyboard guide -->
   <section id="guideSection">
