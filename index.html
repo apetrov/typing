@@ -176,38 +176,11 @@
   .stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted)}
   .stat .good{color:var(--good)} .stat .warn{color:var(--bad)} .stat .acc{color:var(--accent)}
 
-  /* ---------- bottom guide: instruction + hands + keyboard ---------- */
+  /* ---------- bottom guide: hands + keyboard ---------- */
   #guideSection{margin-top:16px}
   #guideSection.hidden{display:none}
-  .instruction-bar{
-    background:linear-gradient(120deg,#16223d,#111a2e);
-    border:1px solid var(--border);border-radius:16px;
-    padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
-    box-shadow:0 12px 32px rgba(0,0,0,.35);
-  }
-  .next-keycap-wrap{position:relative;flex:0 0 auto}
-  #nextKeyCap{
-    width:64px;height:64px;border-radius:13px;background:var(--accent);color:#111827;
-    display:flex;align-items:center;justify-content:center;
-    font-family:ui-monospace,Menlo,monospace;font-size:30px;font-weight:800;
-    border-bottom:5px solid #a16207;box-shadow:0 10px 24px rgba(250,204,21,.25);
-    transition:background .1s;
-  }
-  #shiftBadge{
-    position:absolute;top:-9px;right:-12px;background:#e2e8f0;color:#111827;
-    font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;display:none;
-    box-shadow:0 4px 10px rgba(0,0,0,.4);
-  }
-  #shiftBadge.show{display:block}
-  .instruction-text{flex:1 1 280px;min-width:240px}
-  #instructionMain{font-size:19px;font-weight:700;line-height:1.35}
-  #instructionMain .finger-name{color:var(--accent)}
-  #instructionDetail{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.45}
-  .instruction-side{text-align:right}
-  #activeFingerLabel{font-size:15px;font-weight:800;color:var(--accent)}
-  .instruction-side .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted)}
 
-  .bottom-grid{display:grid;grid-template-columns:400px 1fr;gap:16px;margin-top:16px;align-items:stretch}
+  .bottom-grid{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:stretch}
   .guide-card{
     background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 18px;
     box-shadow:0 12px 32px rgba(0,0,0,.35);min-width:0;
@@ -303,7 +276,6 @@
     body{padding:14px 12px 28px}
     #typeArea{height:280px}
     #sourceInput{height:200px}
-    .instruction-side{text-align:left}
   }
 </style>
 </head>
@@ -386,21 +358,6 @@
 
   <!-- bottom: finger + keyboard guide -->
   <section id="guideSection">
-    <div class="instruction-bar">
-      <div class="next-keycap-wrap">
-        <div id="nextKeyCap">&mdash;</div>
-        <div id="shiftBadge">+ Shift</div>
-      </div>
-      <div class="instruction-text">
-        <div id="instructionMain">Click the typing area to begin</div>
-        <div id="instructionDetail">The guide below shows exactly which finger to use for each key.</div>
-      </div>
-      <div class="instruction-side">
-        <div class="lbl">Use this finger</div>
-        <div id="activeFingerLabel">&mdash;</div>
-      </div>
-    </div>
-
     <div class="bottom-grid">
       <div class="guide-card">
         <h3>Fingers</h3>
@@ -589,11 +546,6 @@ function describeChar(c) {
   return { keyId: null, finger: "r-index", shift: false, kind: "unknown" };
 }
 
-function keyLabelFor(info) {
-  if (!info.base) return "";
-  return /[a-z]/.test(info.base) ? info.base.toUpperCase() : info.base;
-}
-
 /* ============================================================
    DOM refs & state
 ============================================================ */
@@ -607,11 +559,6 @@ const doneOverlay   = $("doneOverlay");
 const guideSection  = $("guideSection");
 const setupScreen   = $("setupScreen");
 const trainerMain   = $("trainerMain");
-const nextKeyCap    = $("nextKeyCap");
-const shiftBadge    = $("shiftBadge");
-const instructionMain   = $("instructionMain");
-const instructionDetail = $("instructionDetail");
-const activeFingerLabel = $("activeFingerLabel");
 const isCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
 
 let started = false;      // true once the user picked a text and pressed Start
@@ -807,33 +754,13 @@ function clearGuideHighlights() {
 
 function updateGuide() {
   clearGuideHighlights();
-  if (!target.length) {
-    nextKeyCap.textContent = "—";
-    shiftBadge.classList.remove("show");
-    instructionMain.textContent = "Click the typing area to begin";
-    instructionDetail.textContent = "The guide below shows exactly which finger to use for each key.";
-    activeFingerLabel.textContent = "—";
-    return;
-  }
-  if (results.length >= target.length) {
-    nextKeyCap.textContent = "✓";
-    shiftBadge.classList.remove("show");
-    instructionMain.innerHTML = "All done — nice work!";
-    instructionDetail.textContent = "Press Restart to type the same passage again, or pick a new text above.";
-    activeFingerLabel.textContent = "—";
-    return;
-  }
+  if (!target.length || results.length >= target.length) return;
 
   const c = target[results.length];
   const info = describeChar(c);
   const finger = FINGERS[info.finger];
 
-  /* big keycap */
-  nextKeyCap.textContent = c === " " ? "␣" : c === "\n" ? "↵" : c === "\t" ? "⇥" : c;
-  nextKeyCap.style.background = finger.color;
-  shiftBadge.classList.toggle("show", !!info.shift);
-
-  /* highlights */
+  /* highlights on the keyboard diagram */
   if (info.keyId && keyEls.has(info.keyId)) {
     keyEls.get(info.keyId).classList.add("is-next");
   }
@@ -842,48 +769,16 @@ function updateGuide() {
     const k = KEY_ROWS.flat().find((kk) => kk.id === id);
     if (k && k.finger === info.finger) el.classList.add("same-finger");
   });
-  let shiftKeyId = null;
-  let shiftFingerName = "";
   if (info.shift) {
-    const isLeftHand = finger.hand === "Left";
-    shiftKeyId = isLeftHand ? "ShiftRight" : "ShiftLeft";
-    shiftFingerName = isLeftHand ? "Right Pinky" : "Left Pinky";
+    const shiftKeyId = finger.hand === "Left" ? "ShiftRight" : "ShiftLeft";
     if (keyEls.has(shiftKeyId)) keyEls.get(shiftKeyId).classList.add("is-shift-next");
   }
 
+  /* highlight the finger on the hands diagram */
   const fEl = fingerEls.get(info.finger);
   if (fEl) {
     fEl.classList.add("active");
     fEl.parentElement.classList.add("active-slot");
-  }
-  /* Space is pressed with the right thumb, but also glow the left thumb slot if present */
-  activeFingerLabel.textContent = finger.name;
-  activeFingerLabel.style.color = finger.color;
-
-  /* text instruction */
-  const fname = '<span class="finger-name" style="color:' + finger.color + '">' + finger.name + '</span>';
-  if (info.kind === "space") {
-    instructionMain.innerHTML = "Press <b>Space</b> with your " + fname;
-    instructionDetail.textContent = "Use your right thumb on the wide bottom bar. No Shift needed.";
-  } else if (info.kind === "enter") {
-    instructionMain.innerHTML = "Press <b>Enter ↵</b> with your " + fname;
-    instructionDetail.textContent = "New line. Stretch the right pinky to the Enter key, then come back home.";
-  } else if (info.kind === "tab") {
-    instructionMain.innerHTML = "Press <b>Tab ⇥</b> with your " + fname;
-    instructionDetail.textContent = "Indent with the left pinky, top-left of the keyboard.";
-  } else if (info.kind === "char" && info.shift) {
-    const baseLabel = keyLabelFor(info);
-    instructionMain.innerHTML =
-      "Hold <b>" + (finger.hand === "Left" ? "Right" : "Left") + " Shift</b> (" + shiftFingerName + "), " +
-      "press <b>&ldquo;" + escapeHtml(c) + "&rdquo;</b> with your " + fname;
-    instructionDetail.textContent =
-      "The key underneath is " + escapeHtml(baseLabel) + ". Use the opposite hand for Shift so the typing hand stays free.";
-  } else if (info.kind === "char") {
-    instructionMain.innerHTML = "Press <b>&ldquo;" + escapeHtml(c) + "&rdquo;</b> with your " + fname;
-    instructionDetail.textContent = "No Shift needed — just reach with that finger and return home.";
-  } else {
-    instructionMain.innerHTML = "Type <b>&ldquo;" + escapeHtml(c) + "&rdquo;</b> with your " + fname;
-    instructionDetail.textContent = "This character is outside the standard finger map — use whichever finger feels natural.";
   }
 }
 
