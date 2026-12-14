@@ -177,21 +177,21 @@
   /* ---------- bottom guide: hands + keyboard ---------- */
   #guideSection{margin-top:16px}
 
-  .bottom-grid{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:stretch}
+  .bottom-grid{display:grid;grid-template-columns:470px 1fr;gap:16px;align-items:stretch}
   .guide-card{
     background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 18px;
-    box-shadow:0 12px 32px rgba(0,0,0,.35);min-width:0;
+    box-shadow:0 12px 32px rgba(0,0,0,.35);min-width:0;overflow:hidden;
   }
   .guide-card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
 
   /* hands */
-  .hands{display:flex;justify-content:space-around;gap:10px;padding-top:8px}
+  .hands{display:flex;justify-content:space-around;gap:14px;padding-top:8px}
   .hand{display:flex;flex-direction:column;align-items:center}
-  .hand .hand-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--muted);margin-bottom:8px}
-  .hand .finger-row{display:flex;align-items:flex-end;gap:8px}
+  .hand .hand-label{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--muted);margin-bottom:8px;white-space:nowrap}
+  .hand .finger-row{display:flex;align-items:flex-end;gap:7px}
   .finger-slot{display:flex;flex-direction:column;align-items:center;gap:6px}
   .finger{
-    width:34px;height:var(--h,70px);border-radius:17px 17px 10px 10px;
+    width:30px;height:var(--h,70px);border-radius:15px 15px 10px 10px;flex:0 0 auto;
     background:linear-gradient(180deg,#27385c,#1a2742);
     border:1px solid #34466a;
     transform:rotate(var(--rot,0deg));
@@ -213,7 +213,7 @@
   .finger-label{font-size:10px;font-weight:700;color:var(--muted-2);text-transform:uppercase;letter-spacing:.4px;text-align:center}
   .finger-slot.active-slot .finger-label{color:var(--fc,#fff)}
   .palm{
-    width:178px;height:16px;margin-top:10px;border-radius:0 0 12px 12px;
+    width:170px;height:16px;margin-top:10px;border-radius:0 0 12px 12px;
     background:linear-gradient(180deg,#22335a,#182643);border:1px solid #2c3f68;border-top:none;
   }
   .hand-note{text-align:center;font-size:12px;color:var(--muted-2);margin:12px 0 0;line-height:1.5}
@@ -270,6 +270,11 @@
     .main-row{flex-direction:column}
     .stats{flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center}
     .stats-toggles{margin-top:0;border-top:none;padding-top:0}
+    .hands{gap:8px}
+    .hand .finger-row{gap:5px}
+    .finger{width:24px;border-radius:12px 12px 9px 9px}
+    .finger-label{font-size:9px}
+    .palm{width:140px}
   }
 </style>
 </head>
@@ -635,7 +640,7 @@ function buildHands() {
   leftRow.appendChild(fingerSlotEl({ id: "l-ring",   label: "Ring",   h: 78 }));
   leftRow.appendChild(fingerSlotEl({ id: "l-middle", label: "Middle", h: 90 }));
   leftRow.appendChild(fingerSlotEl({ id: "l-index",  label: "Index",  h: 80 }));
-  const lThumb = fingerSlotEl({ id: "l-thumb", label: "Thumb", h: 64, rot: 52 });
+  const lThumb = fingerSlotEl({ id: "l-thumb", label: "Thumb", h: 64, rot: 40 });
   lThumb.style.marginBottom = "14px";
   lThumb.style.marginLeft = "2px";
   leftRow.appendChild(lThumb);
@@ -648,7 +653,7 @@ function buildHands() {
   right.innerHTML = '<div class="hand-label">RIGHT HAND</div>';
   const rightRow = document.createElement("div");
   rightRow.className = "finger-row";
-  const rThumbSlot = fingerSlotEl({ id: "r-thumb", label: "Thumb", h: 64, rot: -52 });
+  const rThumbSlot = fingerSlotEl({ id: "r-thumb", label: "Thumb", h: 64, rot: -40 });
   rThumbSlot.style.marginBottom = "14px";
   rThumbSlot.style.marginRight = "2px";
   rightRow.appendChild(rThumbSlot);
