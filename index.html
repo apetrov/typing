@@ -346,7 +346,6 @@
       <label class="toggle" title="Show spaces, tabs and line breaks in the typing area">
         <input type="checkbox" id="invisibleToggle" checked> Show invisibles
       </label>
-      <button class="btn" id="soundBtn" title="Toggle key click sounds">Sound: Off</button>
     </div>
   </div>
 
@@ -558,8 +557,6 @@ let typedChars = [];      // actual chars pressed, parallel to results
 let startedAt = null;
 let finishedAt = null;
 let totalErrors = 0;      // monotonic count of wrong keystrokes
-let soundOn = false;
-let audioCtx = null;
 let typeFontSize = 20;
 
 /* ============================================================
@@ -800,25 +797,6 @@ function updateStats() {
 }
 
 /* ============================================================
-   Sound (optional, off by default)
-============================================================ */
-function beep(freq, dur, type, gain) {
-  if (!soundOn) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const t = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    osc.type = type || "sine";
-    osc.frequency.value = freq;
-    g.gain.setValueAtTime(gain || 0.04, t);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    osc.connect(g).connect(audioCtx.destination);
-    osc.start(t); osc.stop(t + dur);
-  } catch (e) { /* audio unavailable */ }
-}
-
-/* ============================================================
    Typing logic
 ============================================================ */
 function flashPress(charTyped) {
@@ -845,7 +823,6 @@ function feedChar(ch) {
   typedChars.push(ch);
   if (!correct) totalErrors++;
   flashPress(ch);
-  beep(correct ? 880 : 170, correct ? 0.06 : 0.12, correct ? "sine" : "triangle", 0.035);
   renderTyped();
   updateStats();
   syncCapture();
@@ -877,7 +854,7 @@ function finish() {
     ? "Flawless — not a single wrong key!"
     : "You retyped the whole passage with " + totalErrors + " wrong keystroke" + (totalErrors === 1 ? "" : "s") + ".";
   $("doneLine").textContent = msg;
-  setTimeout(() => { doneOverlay.classList.add("show"); beep(660, 0.15, "sine", 0.05); setTimeout(() => beep(990, 0.2, "sine", 0.05), 130); }, 300);
+  setTimeout(() => { doneOverlay.classList.add("show"); }, 300);
 }
 
 function resetSession(keepFocus) {
@@ -1037,13 +1014,6 @@ $("guideToggle").addEventListener("change", (e) => {
 $("invisibleToggle").addEventListener("change", (e) => {
   renderTyped();
   e.target.blur();
-});
-
-$("soundBtn").addEventListener("click", (e) => {
-  soundOn = !soundOn;
-  e.currentTarget.textContent = "Sound: " + (soundOn ? "On" : "Off");
-  e.currentTarget.blur();
-  if (soundOn) beep(880, 0.08, "sine", 0.05);
 });
 
 $("fontUp").addEventListener("click", () => {
