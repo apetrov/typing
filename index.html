@@ -279,13 +279,13 @@
   <!-- setup: ask for the text before starting -->
   <section class="setup-card" id="setupScreen">
     <h1>What do you want to type?</h1>
-    <p class="lede">Paste a paragraph of text &mdash; or some code (Ruby, Python, JavaScript...) &mdash; then press Start and retype it. The keyboard and hands below will show you which finger presses every key.</p>
+    <p class="lede">Paste a paragraph of text &mdash; or some code (Ruby, Python, Smalltalk...) &mdash; then press Start and retype it. The keyboard and hands below will show you which finger presses every key.</p>
     <div class="setup-presets">
       <span class="lbl">Or a sample:</span>
       <button class="preset-btn" data-preset="prose">Paragraph</button>
       <button class="preset-btn" data-preset="python">Python</button>
       <button class="preset-btn" data-preset="ruby">Ruby</button>
-      <button class="preset-btn" data-preset="javascript">JavaScript</button>
+      <button class="preset-btn" data-preset="smalltalk">Smalltalk</button>
     </div>
     <textarea id="sourceInput" spellcheck="false" autocomplete="off" autocapitalize="off"
       placeholder="Paste your text or code here..."></textarea>
@@ -406,19 +406,24 @@ end
 
 puts Greeter.new("ruby").greet`;
 
-const SAMPLE_JAVASCRIPT = `function greet(name) {
-  const message = \`Hello, \${name}!\`;
-  if (message.length > 20) {
-    return message.toUpperCase();
-  }
-  return message;
-}
+const SAMPLE_SMALLTALK = `Object subclass: #Greeter
+    instanceVariableNames: 'name'
+    classVariableNames: ''
+    poolDictionaries: ''
+    category: 'Demo'
 
-for (let i = 0; i < 3; i++) {
-  console.log(greet("world"));
-}`;
+Greeter >> name: aName
+    name := aName.
 
-const PRESETS = { prose: SAMPLE_PROSE, python: SAMPLE_PYTHON, ruby: SAMPLE_RUBY, javascript: SAMPLE_JAVASCRIPT };
+Greeter >> greet
+    | message |
+    message := 'Hello, ', name, '!'.
+    message size > 20 ifTrue: [^ message asUppercase].
+    ^ message.
+
+Greeter new name: 'Smalltalk'; greet.`;
+
+const PRESETS = { prose: SAMPLE_PROSE, python: SAMPLE_PYTHON, ruby: SAMPLE_RUBY, smalltalk: SAMPLE_SMALLTALK };
 
 /* ============================================================
    Fingers

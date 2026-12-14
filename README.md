@@ -1,7 +1,7 @@
 # CopyType Trainer
 
 A one-page touch-typing trainer. Paste a paragraph or some code (Ruby,
-Python, JavaScript...) on the start screen, press Start, then retype it in
+Python, Smalltalk...) on the start screen, press Start, then retype it in
 the typing area. The keyboard and hand diagrams at the bottom show which
 finger presses each key, including Shift for capitals and symbols.
 
