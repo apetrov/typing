@@ -56,11 +56,6 @@
     display:flex;flex-direction:column;overflow:hidden;min-width:0;
     box-shadow:0 12px 32px rgba(0,0,0,.35);
   }
-  .pill{
-    font-size:12px;font-weight:700;color:var(--muted);
-    border:1px solid var(--border);border-radius:999px;padding:4px 10px;background:var(--panel-2);
-  }
-  .pill.ready{color:#111827;background:var(--accent);border-color:var(--accent)}
   .preset-btn{
     background:var(--panel-2);border:1px solid var(--border);color:var(--muted);
     padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
@@ -321,7 +316,6 @@
 
   <!-- stats -->
   <div class="stats">
-    <span class="pill ready" id="focusPill">Click here, then start typing</span>
     <div class="stat"><b class="acc" id="statWpm">0</b><span>WPM</span></div>
     <div class="stat"><b id="statAcc">100%</b><span>Accuracy</span></div>
     <div class="stat"><b class="warn" id="statErr">0</b><span>Errors</span></div>
@@ -534,7 +528,6 @@ const sourceInput   = $("sourceInput");
 const typeArea      = $("typeArea");
 const typedText     = $("typedText");
 const captureInput  = $("captureInput");
-const focusPill     = $("focusPill");
 const doneOverlay   = $("doneOverlay");
 const guideSection  = $("guideSection");
 const setupScreen   = $("setupScreen");
@@ -913,14 +906,6 @@ captureInput.addEventListener("input", () => {
 });
 
 typeArea.addEventListener("pointerdown", () => focusTyping());
-typeArea.addEventListener("focus", () => setFocusPill(true));
-typeArea.addEventListener("blur", () => setFocusPill(false));
-captureInput.addEventListener("focus", () => setFocusPill(true));
-captureInput.addEventListener("blur", () => setFocusPill(false));
-
-function setFocusPill(active) {
-  focusPill.textContent = active ? "Typing…" : "Click here, then start typing";
-}
 
 /* ============================================================
    Source handling & presets
