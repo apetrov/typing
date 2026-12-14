@@ -177,7 +177,7 @@
   /* ---------- bottom guide: hands + keyboard ---------- */
   #guideSection{margin-top:16px}
 
-  .bottom-grid{display:grid;grid-template-columns:470px 1fr;gap:16px;align-items:stretch}
+  .bottom-grid{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:stretch}
   .guide-card{
     background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 18px;
     box-shadow:0 12px 32px rgba(0,0,0,.35);min-width:0;overflow:hidden;
@@ -213,7 +213,7 @@
   .finger-label{font-size:10px;font-weight:700;color:var(--muted-2);text-transform:uppercase;letter-spacing:.4px;text-align:center}
   .finger-slot.active-slot .finger-label{color:var(--fc,#fff)}
   .palm{
-    width:170px;height:16px;margin-top:10px;border-radius:0 0 12px 12px;
+    width:150px;height:16px;margin-top:10px;border-radius:0 0 12px 12px;
     background:linear-gradient(180deg,#22335a,#182643);border:1px solid #2c3f68;border-top:none;
   }
   .hand-note{text-align:center;font-size:12px;color:var(--muted-2);margin:12px 0 0;line-height:1.5}
@@ -641,10 +641,11 @@ function buildHands() {
   leftRow.appendChild(fingerSlotEl({ id: "l-middle", label: "Middle", h: 90 }));
   leftRow.appendChild(fingerSlotEl({ id: "l-index",  label: "Index",  h: 80 }));
   const lThumb = fingerSlotEl({ id: "l-thumb", label: "Thumb", h: 64, rot: 40 });
-  lThumb.style.marginBottom = "14px";
-  lThumb.style.marginLeft = "2px";
-  leftRow.appendChild(lThumb);
+  /* thumb under the index finger, not beside it — saves horizontal space */
+  lThumb.style.alignSelf = "flex-end";
+  lThumb.style.margin = "6px 3px 0 0";
   left.appendChild(leftRow);
+  left.appendChild(lThumb);
   const lPalm = document.createElement("div"); lPalm.className = "palm"; left.appendChild(lPalm);
   wrap.appendChild(left);
 
@@ -654,14 +655,14 @@ function buildHands() {
   const rightRow = document.createElement("div");
   rightRow.className = "finger-row";
   const rThumbSlot = fingerSlotEl({ id: "r-thumb", label: "Thumb", h: 64, rot: -40 });
-  rThumbSlot.style.marginBottom = "14px";
-  rThumbSlot.style.marginRight = "2px";
-  rightRow.appendChild(rThumbSlot);
+  rThumbSlot.style.alignSelf = "flex-start";
+  rThumbSlot.style.margin = "6px 0 0 3px";
   rightRow.appendChild(fingerSlotEl({ id: "r-index",  label: "Index",  h: 80 }));
   rightRow.appendChild(fingerSlotEl({ id: "r-middle", label: "Middle", h: 90 }));
   rightRow.appendChild(fingerSlotEl({ id: "r-ring",   label: "Ring",   h: 78 }));
   rightRow.appendChild(fingerSlotEl({ id: "r-pinky",  label: "Pinky",  h: 56 }));
   right.appendChild(rightRow);
+  right.appendChild(rThumbSlot);
   const rPalm = document.createElement("div"); rPalm.className = "palm"; right.appendChild(rPalm);
   wrap.appendChild(right);
 }
