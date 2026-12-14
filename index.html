@@ -176,7 +176,6 @@
 
   /* ---------- bottom guide: hands + keyboard ---------- */
   #guideSection{margin-top:16px}
-  #guideSection.hidden{display:none}
 
   .bottom-grid{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:stretch}
   .guide-card{
@@ -330,15 +329,11 @@
     <div class="stat"><b class="acc" id="statWpm">0</b><span>WPM</span></div>
     <div class="stat"><b id="statAcc">100%</b><span>Accuracy</span></div>
     <div class="stat"><b class="warn" id="statErr">0</b><span>Errors</span></div>
-    <div class="stat"><b id="statTime">0.0s</b><span>Time</span></div>
     <div class="stats-toggles">
       <button class="icon-btn" id="fontDown" title="Smaller text" aria-label="Smaller text">A&minus;</button>
       <button class="icon-btn" id="fontUp" title="Larger text" aria-label="Larger text">A+</button>
       <button class="btn" id="newTextBtn" title="Go back and choose a different text">New text</button>
       <button class="btn primary" id="restartBtn" title="Clear your typing and start again">Restart</button>
-      <label class="toggle" title="Show the keyboard and hands guide at the bottom">
-        <input type="checkbox" id="guideToggle" checked> Finger guide
-      </label>
       <label class="toggle" title="Show spaces, tabs and line breaks in the typing area">
         <input type="checkbox" id="invisibleToggle" checked> Show invisibles
       </label>
@@ -541,7 +536,6 @@ const typeArea      = $("typeArea");
 const typedText     = $("typedText");
 const captureInput  = $("captureInput");
 const doneOverlay   = $("doneOverlay");
-const guideSection  = $("guideSection");
 const setupScreen   = $("setupScreen");
 const trainerMain   = $("trainerMain");
 const isCoarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
@@ -786,7 +780,6 @@ function updateStats() {
   accEl.textContent = acc + "%";
   accEl.className = acc >= 95 ? "good" : acc >= 80 ? "acc" : "warn";
   $("statErr").textContent = totalErrors;
-  $("statTime").textContent = (ms / 1000).toFixed(1) + "s";
   $("progressText").textContent = done + " / " + len + " chars";
   $("progressBar").style.width = len ? Math.round((done / len) * 100) + "%" : "0%";
   return { wpm, acc, secs: ms / 1000 };
@@ -993,11 +986,6 @@ $("newTextBtn").addEventListener("click", showSetup);
 $("restartBtn").addEventListener("click", () => resetSession(true));
 $("againBtn").addEventListener("click", () => resetSession(true));
 $("editSourceBtn").addEventListener("click", showSetup);
-
-$("guideToggle").addEventListener("change", (e) => {
-  guideSection.classList.toggle("hidden", !e.target.checked);
-  e.target.blur(); // hand keyboard focus back to typing
-});
 
 $("invisibleToggle").addEventListener("change", (e) => {
   renderTyped();
