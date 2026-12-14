@@ -521,6 +521,9 @@ for (const row of KEY_ROWS) {
     if (k.shifted) CHAR_MAP.set(k.shifted, { keyId: k.id, finger: k.finger, shift: true, base: k.base });
   }
 }
+/* typographic dashes have no key of their own: type them with "-" */
+CHAR_MAP.set("\u2013", CHAR_MAP.get("-")); // en dash
+CHAR_MAP.set("\u2014", CHAR_MAP.get("-")); // em dash
 
 function describeChar(c) {
   if (c === " ")  return { keyId: "Space", finger: "r-thumb", shift: false, kind: "space" };
@@ -811,7 +814,8 @@ function syncCapture() {
 function feedChar(ch) {
   if (results.length >= target.length) return;
   if (!startedAt) startedAt = Date.now();
-  const correct = ch === target[results.length];
+  const expected = target[results.length];
+  const correct = ch === expected || ((expected === "\u2013" || expected === "\u2014") && ch === "-");
   results.push(correct);
   typedChars.push(ch);
   if (!correct) totalErrors++;
