@@ -1,11 +1,13 @@
 # CopyType Trainer
 
 A one-page touch-typing trainer. Paste a paragraph or some code (Ruby,
-Python, JavaScript...) in the right panel, then retype it in the left panel.
-The keyboard and hand diagrams at the bottom show which finger presses each
-key, including Shift for capitals and symbols.
+Python, JavaScript...) on the start screen, press Start, then retype it in
+the typing area. The keyboard and hand diagrams at the bottom show which
+finger presses each key, including Shift for capitals and symbols.
 
-Run locally with `make run`, then open http://127.0.0.1:8000.
+Run locally with `make run`, then open http://127.0.0.1:8000. Or use the
+`Procfile` (`web: uvx -p 3.12 python -m http.server ...`), e.g. via
+foreman/honcho; it binds `$PORT` (default 8000) on all interfaces.
 
 ## Docker deployment
 
